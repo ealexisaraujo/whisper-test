@@ -186,3 +186,19 @@ pyrightconfig.json
 benchmarks/suite/manifests/*.jsonl
 benchmarks/suite/results/*.json
 !benchmarks/suite/results/*.summary.json
+
+# Refine review data: items embed transcripts of third-party talks and local audio paths. Local-only;
+# rebuild with `benchmarks/refine_review.py build`.
+benchmarks/refine_evals/
+
+# CLI outputs are user deliverables (<title>_<YYYYMMDD>_<HHMMSS>.{txt,srt,json}, *_slides/, *_guide/): never commit.
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9].txt
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9].srt
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9].json
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]_slides/
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]_guide/
+
+# Local tool state
+.claude/settings.local.json
+.codex_pet_runs/
+.playwright-mcp/
